@@ -8,7 +8,7 @@ Progetto di data analysis in **R** applicato al calcio professionistico, svilupp
 
 Per valutare la reale pericolosità prodotta e concessa dalle squadre senza le distorsioni legate ai calci di rigore, sono stati calcolati i **Non-Penalty Expected Goals creati (`npxG`)** e **subiti (`npxGA`)** lungo l'intero campionato.
 
-![Serie A npxG Quadranti](output/serie_a_npxg_quadranti.png)
+![Serie A npxG Quadranti](serie_a_npxg_quadranti.png)
 
 Il grafico aiuta a confrontare, generalmente, le occasioni da goal create e quelle concesse mettendo in evidenza il bilanciamento offensivo e difensivo delle varie squadre.
 
@@ -31,7 +31,7 @@ Fanalino di coda è il Frosinone che, come la maggior parte delle squadre neo-pr
 
 Per approfondire la distribuzione delle conclusioni a livello di singolo club, è stata implementata una **funzione parametrica in R** che ricostruisce in verticale la metà campo d'attacco con proporzioni geometriche reali (porta in alto), filtrando i tiri non da rigore.
 
-![Shot Map Inter](output/shot_map_inter_milan.png)
+![Shot Map Inter](shot_map_inter_milan.png)
 
 ### Lettura del grafico
 * **Geometria e gerarchia visiva:** ogni punto rappresenta un tiro; la dimensione è proporzionale all'`npxG` dell'occasione, mentre il colore distingue i **gol** (in rosso, sovrapposti in primo piano) dalle conclusioni **non trasformate** (in grigio).
@@ -51,7 +51,7 @@ La squadra è molto forte all'interno dell'area piccola, sintomo di una ottima c
 
 Applicando gli strumenti della biostatistica (*analisi di sopravvivenza*) all'evento **"primo gol non su rigore realizzato nel match"**, ciascuna squadra-partita è stata seguita dal minuto `0` fino al momento della prima rete (`evento = 1`) oppure censurata a `90` minuti in assenza di gol su azione o palla inattiva (`evento = 0`, per un totale di $n = 760$ osservazioni: 380 in casa e 380 in trasferta).
 
-![Sopravvivenza al primo gol](output/survival_km.png)
+![Sopravvivenza al primo gol](survival_km.png)
 
 
 ### Principali evidenze
