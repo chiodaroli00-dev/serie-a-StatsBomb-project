@@ -1,78 +1,110 @@
-# Analisi Tattica e Biostatistica — Serie A 2015/2016 (StatsBomb Open Data)
 
-Progetto di data analysis in **R** applicato al calcio professionistico, sviluppato sugli eventi della **Serie A 2015/2016** (380 partite) rilasciati da **StatsBomb Open Data**. L'obiettivo è integrare metriche consolidate di match analysis (`npxG` e mappatura spaziale dei tiri) con metodologie biostatistiche di **Survival Analysis** (*time-to-event*) per offrire una lettura rigorosa delle prestazioni di squadra.
+# Tactical and Biostatistical Analysis — Serie A 2015/2016 (StatsBomb Open Data)
 
----
-
-## 1. Qualità offensiva e solidità difensiva (`npxG`)
-
-Per valutare la reale pericolosità prodotta e concessa dalle squadre senza le distorsioni legate ai calci di rigore, sono stati calcolati i **Non-Penalty Expected Goals creati (`npxG`)** e **subiti (`npxGA`)** lungo l'intero campionato.
-
-![Serie A npxG Quadranti](serie_a_npxg_quadranti.png)
-
-Il grafico aiuta a confrontare, generalmente, le occasioni da goal create e quelle concesse mettendo in evidenza il bilanciamento offensivo e difensivo delle varie squadre.
-
-La posizione migliore è occupata dalla Juventus che crea attorno ai 55 npxG e concede attorno ai 20, sintomo di una difesa solida e di un attacco propositivo e di qualità nonostante, a livello assoluto di numeri, crei meno occasioni da goal rispetto a squadre come Roma o Napoli (che però concedono di più in fase difensiva).
-
-Squadre come la Lazio, ad esempio, si collocano a metà del grafico. Crea più della media della Serie A ma è leggermente al di sotto della media di occasioni concesse, dovrà dunque rinforzarsi dietro per non sprecare le occasioni che crea in attacco.
-
-Fanalino di coda è il Frosinone che, come la maggior parte delle squadre neo-promosse, risulta essere molto debole sia in fase offensiva che difensiva. Con solo 28 occasioni da gol create e ben più di 60 concesse mostra come la squadra faccia fatica a creare in attacco e concede molto spazio agli avversari deitro, sintomo anche di un divario tecnico elevato.
-
-
-### Principali evidenze
-* **Lettura a quattro quadranti:** le linee tratteggiate rappresentano le medie del campionato. Le squadre posizionate nel quadrante **in alto a sinistra** combinano un'elevata produzione offensiva (`npxG` sopra la media) con una bassa qualità delle occasioni concesse (`npxGA` sotto la media).
-* **Saldo netto (`npxG - npxGA`):** la dimensione e il colore dei punti distinguono immediatamente i club con differenziale positivo (verde) da quelli con saldo negativo (rosso), fornendo una misura sintetica dell'equilibrio tattico al di là dei singoli episodi.
-
-*(Script di riferimento: `03_serie_a_xg.R`, `05_shot_map_generale_serie_A.R`)*
+A data analysis project in **R** applied to professional football, developed using **Serie A 2015/2016** event data (380 matches) released by **StatsBomb Open Data**. The aim is to combine established match analysis metrics (`npxG` and spatial shot mapping) with **Survival Analysis** (*time-to-event*) methodologies from biostatistics to provide a rigorous assessment of team performance.
 
 ---
 
-## 2. Analisi spaziale dei tiri (Shot Map personalizzata)
+## 1. Attacking Quality and Defensive Solidity (`npxG`)
 
-Per approfondire la distribuzione delle conclusioni a livello di singolo club, è stata implementata una **funzione parametrica in R** che ricostruisce in verticale la metà campo d'attacco con proporzioni geometriche reali (porta in alto), filtrando i tiri non da rigore.
+To evaluate the actual attacking threat created and conceded by each team, without the distortions associated with penalties, **Non-Penalty Expected Goals created (`npxG`)** and **conceded (`npxGA`)** were calculated across the entire league season.
 
-![Shot Map Inter](shot_map_inter_milan.png)
+![Serie A npxG Quadrants](serie_a_npxg_quadranti.png)
 
-### Lettura del grafico
-* **Geometria e gerarchia visiva:** ogni punto rappresenta un tiro; la dimensione è proporzionale all'`npxG` dell'occasione, mentre il colore distingue i **gol** (in rosso, sovrapposti in primo piano) dalle conclusioni **non trasformate** (in grigio).
-* **Applicabilità operativa:** la funzione consente di generare rapidamente report visivi standardizzati per qualsiasi squadra del dataset, evidenziando volume di tiro, concentrazione centrale in area di rigore e qualità media per conclusione (`npxG/tiro`).
+The chart provides a general comparison of the scoring opportunities created and conceded by each team, highlighting the balance between their attacking and defensive performance.
 
-### Evidenze risultanti
+Juventus occupies the strongest position, creating around 55 npxG while conceding approximately 20. This reflects a solid defence combined with a proactive and high-quality attack, despite producing fewer absolute scoring opportunities than teams such as Roma or Napoli (which, however, also concede more defensively).
 
-Dalla Shot Map creata per la squadra Inter, nella stagione 2015/2016, si nota come la squadra crei ma fatichi a realizzare. Difatti su 527 tiri effettuati solo 47 sono andati a segno (esclusi i rigori) con una media di gol attesi per tiro pari a 0.093.
+Teams such as Lazio, for example, are positioned around the middle of the chart. They create more chances than the Serie A average but are slightly below average in terms of limiting the quality of opportunities conceded. They would therefore need to strengthen their defensive structure to avoid wasting the opportunities they create in attack.
 
-La squadra è molto forte all'interno dell'area piccola, sintomo di una ottima capacità di colpire su calci piazzati (come angoli o punizioni) con colpi di testa o inserimenti. Rimane tuttavia debole nelle conclusioni dalla distanza, quelle fuori dall'area, e in quelle di poco fuori gli 11 metri. Questo però potrebbe essere dovuto anche all'estrema tatticità del campionato italiano orgaizzato spesso con blocchi bassi e stretti in larghezza che concentrano i giocatori avversari dietro la linea del pallone rendendo difficile alle conclusioni dalla distanza arrivare in porta senza essere deviate o respinte, portando così le squadre a preferire un sistema di gioco basato su possesso palla, cross e inserimenti orizzontali.
+At the bottom of the chart is Frosinone, which, like most newly promoted teams, proves to be particularly weak in both attacking and defensive phases. With only 28 scoring opportunities created and well over 60 conceded, the team struggles to create chances in attack while allowing opponents considerable space defensively, also reflecting a significant technical gap.
 
-*(Script di riferimento: `04_shot_map_serie_a.R`)*
+### Key Findings
 
----
+- **Four-quadrant analysis:** the dashed lines represent the league averages. Teams positioned in the **top-left quadrant** combine high attacking output (`npxG` above average) with a low quality of chances conceded (`npxGA` below average).
+- **Net difference (`npxG - npxGA`):** the size and colour of the points immediately distinguish clubs with a positive differential (green) from those with a negative balance (red), providing a concise measure of tactical balance beyond individual match events.
 
-## 3. Survival Analysis: tempo al primo gol (Casa vs. Trasferta)
-
-Applicando gli strumenti della biostatistica (*analisi di sopravvivenza*) all'evento **"primo gol non su rigore realizzato nel match"**, ciascuna squadra-partita è stata seguita dal minuto `0` fino al momento della prima rete (`evento = 1`) oppure censurata a `90` minuti in assenza di gol su azione o palla inattiva (`evento = 0`, per un totale di $n = 760$ osservazioni: 380 in casa e 380 in trasferta).
-
-![Sopravvivenza al primo gol](survival_km.png)
-
-
-### Principali evidenze
-* **Curve di Kaplan-Meier e Test Log-Rank:** nel primo quarto d'ora le due curve procedono quasi sovrapposte, ma a partire dal secondo quarto d'ora la curva delle squadre in **Casa** scende sensibilmente più in basso rispetto a quella delle squadre in **Trasferta**. Il test **Log-Rank** conferma una differenza statisticamente significativa ($\chi^2 = 11.2$, $\text{gdl} = 1$, $p = 0.00084$): in casa si osservano **274** primi gol non da rigore contro **237** attesi, mentre in trasferta se ne osservano **229** contro **266** attesi.
-* **Modello di regressione di Cox:** stimando l'*Hazard Ratio* (`HR`) con la condizione *Casa* come riferimento, giocare in **Trasferta** riduce significativamente il tasso istantaneo di segnare il primo gol ($\text{HR} = 0.742$, IC 95%: $0.623 - 0.885$, $p = 0.00089$). Ribaltando il rapporto ($\exp(-\beta) = 1.347$), il fattore campo aumenta di circa il **34,7%** il tasso con cui una squadra riesce a sbloccare il risultato.
-* **Limiti e sviluppi futuri:** la concordanza del modello univariato ($\text{Concordance} = 0.533$) indica che, pur essendo significativo, il solo fattore casa/trasferta spiega una quota limitata della variabilità individuale dei match; il passo successivo naturale consiste nell'integrare nel modello di Cox covariate continue di qualità offensiva e difensiva (`npxG` e `npxGA` per 90 minuti).
-
-*(Script di riferimento: `06_survival_serie_a.R`)*
+*(Reference scripts: `03_serie_a_xg.R`, `05_shot_map_generale_serie_A.R`)*
 
 ---
 
-## 4. Struttura della repository e riproducibilità
+## 2. Spatial Shot Analysis (Custom Shot Map)
+
+To investigate the distribution of shots at individual club level, a **parametric R function** was implemented to reconstruct the attacking half of the pitch vertically, using accurate geometric proportions (goal at the top) and filtering out penalty kicks.
+
+![Inter Shot Map](shot_map_inter_milan.png)
+
+### Chart Interpretation
+
+- **Geometry and visual hierarchy:** each point represents a shot. Its size is proportional to the `npxG` of the opportunity, while its colour distinguishes **goals** (red, displayed in the foreground) from **unsuccessful attempts** (grey).
+- **Practical application:** the function allows standardized visual reports to be quickly generated for any team in the dataset, highlighting shot volume, central concentration within the penalty area, and average shot quality (`npxG/shots`).
+
+### Key Findings
+
+The Shot Map created for Inter during the 2015/2016 season shows that the team was able to create opportunities but struggled to convert them into goals. Indeed, out of 527 shots taken, only 47 resulted in goals (excluding penalties), with an average expected goals value per shot of 0.093.
+
+The team is particularly effective inside the six-yard box, suggesting a strong ability to capitalize on set pieces (such as corners and free kicks) through headers and well-timed runs into the box.
+
+However, Inter appears less effective with long-range attempts from outside the penalty area and shots taken just outside the penalty spot area. This may also be partly explained by the highly tactical nature of Italian football, where teams often adopt compact, deep defensive blocks that concentrate opposition players behind the ball. This makes it difficult for long-range shots to reach the goal without being blocked or deflected, encouraging teams to favour a style of play based on possession, crossing, and horizontal movements into attacking spaces.
+
+*(Reference script: `04_shot_map_serie_a.R`)*
+
+---
+
+## 3. Survival Analysis: Time to First Goal (Home vs. Away)
+
+By applying biostatistical tools (*Survival Analysis*) to the event **"first non-penalty goal scored in a match"**, each team-match observation was followed from minute `0` until the first goal was scored (`event = 1`) or censored at `90` minutes if no goal from open play or a set piece occurred (`event = 0`).
+
+This resulted in a total of $n = 760$ observations: 380 home and 380 away.
+
+![Survival Analysis: Time to First Goal](survival_km.png)
+
+### Key Findings
+
+- **Kaplan-Meier Curves and Log-Rank Test:** during the first 15 minutes, the two curves remain almost overlapping. However, from the 15th minute onwards, the curve for **home teams** drops noticeably below that of **away teams**. The **Log-Rank** test confirms a statistically significant difference ($\chi^2 = 11.2$, $\text{df} = 1$, $p = 0.00084$): home teams score **274** first non-penalty goals compared with 237 expected, while away teams score **229** compared with 266 expected.
+- **Cox Regression Model:** estimating the *Hazard Ratio* (`HR`), with the *Home* condition as the reference category, playing **Away** significantly reduces the instantaneous rate of scoring the first goal ($\text{HR} = 0.742$, 95% CI: $0.623 - 0.885$, $p = 0.00089$). Inverting the ratio ($\exp(-\beta) = 1.347$), the home advantage increases a team's rate of scoring the opening goal by approximately **34.7%**.
+- **Limitations and Future Developments:** the concordance of the univariate model ($\text{Concordance} = 0.533$) indicates that, although statistically significant, the home/away factor alone explains only a limited proportion of the individual variability across matches. The natural next step would be to incorporate continuous measures of attacking and defensive quality (`npxG` and `npxGA` per 90 minutes) as covariates in the Cox model.
+
+*(Reference script: `06_survival_serie_a.R`)*
+
+---
+
+## 4. Repository Structure and Reproducibility
 
 ```text
 statsbomb-project/
-├── 01_setup.R                        # Installazione e caricamento pacchetti
-├── 02.competizioni.R                 # Esplorazione competizioni e stagioni StatsBomb
-├── 03_serie_a_xg.R                   # Estrazione eventi Serie A 2015/2016 e pulizia tiri (npxG)
-├── 04_shot_map_serie_a.R             # Funzione personalizzata per Shot Map verticali
-├── 05_shot_map_generale_serie_A.R    # Confronto generale Serie A: npxG creati vs. subiti
-├── 06_survival_serie_a.R             # Analisi di sopravvivenza (Kaplan-Meier, Log-Rank, Cox)
-├── output/                           # Grafici ad alta risoluzione (.png)
-├── README.md                         # Report sintetico dei risultati
-└── .gitignore                        # Esclusione file temporanei e dataset locali (.rds)
+├── 01_setup.R                        # Package installation and loading
+├── 02.competizioni.R                 # Exploration of StatsBomb competitions and seasons
+├── 03_serie_a_xg.R                   # Serie A 2015/2016 event extraction and shot data cleaning (npxG)
+├── 04_shot_map_serie_a.R             # Custom function for vertical Shot Maps
+├── 05_shot_map_generale_serie_A.R    # Overall Serie A comparison: npxG created vs. conceded
+├── 06_survival_serie_a.R             # Survival Analysis (Kaplan-Meier, Log-Rank, Cox)
+├── output/                           # High-resolution charts (.png)
+├── README.md                         # Summary report of findings
+└── .gitignore                        # Exclusion of temporary files and local datasets (.rds)
+```
+
+---
+
+## 5. Data Source and Reproducibility
+
+Data source: **StatsBomb Open Data** ([GitHub repository](https://github.com/hudl/open-data/tree/master)).
+
+The data used in this project comes from the public StatsBomb Open Data repository and refers to the 2015/2016 Italian Serie A season.
+
+The analyses were developed in R using separate scripts to facilitate the readability, organization, and reproducibility of the workflow.
+
+To reproduce the project:
+
+1. Clone the GitHub repository.
+2. Open the project in RStudio.
+3. Run the scripts in numerical order.
+4. Check that all R packages required by the scripts are installed and available.
+
+---
+
+## 6. About the Project
+
+This project stems from my interest in applying statistics and programming to different fields.
+
+My background in Biostatistics has allowed me to transfer statistical analysis, inference, and modelling methodologies to a Football Analytics problem.
