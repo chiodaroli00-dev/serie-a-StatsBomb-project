@@ -67,20 +67,20 @@ grafico_generale <- ggplot(
   # Etichette non sovrapposte con il nome della squadra
   geom_text_repel(
     aes(label = team.name),
-    size = 3.3,
+    size = 3.2,
     colour = "#111827",
-    box.padding = 0.35,
-    point.padding = 0.25,
+    box.padding = 0.5,
+    point.padding = 1.2,
     max.overlaps = Inf,
     seed = 42
   ) +
   scale_fill_manual(
-    name = "Saldo npxG (Creati - Subiti)",
+    name = "npxG (Created - Conceded)",
     values = c("TRUE" = "#00c853", "FALSE" = "#ff1744"),
-    labels = c("TRUE" = "Positivo (> 0)", "FALSE" = "Negativo (< 0)")
+    labels = c("TRUE" = "Positive (> 0)", "FALSE" = "Negative (< 0)")
   ) +
   scale_size_continuous(
-    name = "|Saldo npxG|",
+    name = "|npxG Balance|",
     range = c(3.2, 8.8)
   ) +
   guides(
@@ -100,11 +100,11 @@ grafico_generale <- ggplot(
     legend.position = "right"
   ) +
   labs(
-    title = "Serie A — Qualità offensiva vs. concessa (npxG)",
-    subtitle = "In alto a sinistra = alta qualità creata e bassa concessa | Tratteggio = media campionato (esclusi rigori)",
-    x = "npxG subiti (meno = meglio)",
-    y = "npxG creati (più = meglio)",
-    caption = "Dati: StatsBomb Open Data"
+    title = "Serie A — Offensive vs. Difensive quality (npxG)",
+    subtitle = "Top left = high npxG for and low npxG against | Dashed line = league average (excluding penalties)",
+    x = "npxG conceded (lower = better)",
+    y = "npxG created (more = better)",
+    caption = "Data: StatsBomb Open Data"
   )
 
 print(grafico_generale)
