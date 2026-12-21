@@ -77,12 +77,12 @@ grafico_km <- ggsurvplot(
   pval = TRUE,
   pval.coord = c(5, 0.15),
   risk.table = TRUE,
-  xlab = "Minuto di gioco",
-  ylab = "Probabilità di non aver ancora segnato",
-  title = "Tempo impiegato per segnare il primo goal",
-  subtitle = "Censura a 90 minuti se nessun goal su azione/piazzato | Esclusi i rigori",
-  legend.title = "Condizione",
-  legend.labs = c("Casa","Trasferta"),
+  xlab = " Match Time (minutes)",
+  ylab = "Proability of Not Yet Having Scored",
+  title = "Time to First Non-Penalty Goal By Team",
+  subtitle = "Teams without an event are censored at 90 minutes | Penalty goals excluded",
+  legend.title = "Team Location",
+  legend.labs = c("Home Team","Away Team"),
   palette = c("#0077b6", "#e76f51"),
   ggtheme = theme_minimal(base_size = 12)
 )
